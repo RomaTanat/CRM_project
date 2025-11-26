@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Student Progress</h2>
+
+  {% for student_data in students %}
+    <h3>{{ student_data.student.username }}</h3>
+    <ul>
+      {% for progress in student_data.progress %}
+        <li>
+          <strong>{{ progress.course }}</strong>:
+          {{ progress.completed_lessons }} / {{ progress.total_lessons }} lessons completed.
+        </li>
+      {% empty %}
+        <li>No courses enrolled yet.</li>
+      {% endfor %}
+    </ul>
+  {% empty %}
+    <p>No students linked to your account.</p>
+  {% endfor %}
+
+{% endblock %}
