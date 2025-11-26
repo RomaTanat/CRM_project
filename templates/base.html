@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Educational Platform</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'course_list' %}">Courses</a>
+        <span id="auth-links">
+            <a href="{% url 'login_page' %}">Login</a>
+            <a href="{% url 'register_page' %}">Register</a>
+        </span>
+    </nav>
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+    <script src="{% static 'js/auth.js' %}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const authLinks = document.getElementById('auth-links');
+            if (localStorage.getItem('accessToken')) {
+                authLinks.innerHTML = '<a href="#" onclick="logout()">Logout</a>';
+            }
+
+            window.logout = function() {
+                localStorage.removeItem('accessToken');
+                localStorage.removeItem('refreshToken');
+                window.location.href = '/auth/logout/';
+            }
+        });
+    </script>
+</body>
+</html>
