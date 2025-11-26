@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Welcome to the Educational Platform!</h1>
+  <p>Your journey to knowledge starts here.</p>
+
+  <p>
+    <a href="{% url 'course_list' %}">Browse Courses</a>
+  </p>
+
+  {% if not user.is_authenticated %}
+  <p>
+    <a href="{% url 'login_page' %}">Login</a> or <a href="{% url 'register_page' %}">Register</a> to get started.
+  </p>
+  {% endif %}
+
+{% endblock %}
